@@ -6,4 +6,4 @@ router = APIRouter(prefix="/support", tags=["support"])
 
 @router.post("/ask", response_model=AskResponse)
 async def ask(payload: AskRequest) -> AskResponse:
-    return service.ask_support(payload)
+    return await service.ask_support(payload)

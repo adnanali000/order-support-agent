@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     # Required. Set in .env — never hardcode credentials in source.
     database_url: str
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4o-mini"
+    openai_temperature: float = 0.2
 
 
 @lru_cache
