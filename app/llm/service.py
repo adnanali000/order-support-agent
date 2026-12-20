@@ -3,10 +3,12 @@ from app.llm.prompts import build_messages
 import json
 from fastapi import HTTPException, status
 from app.llm.client import complete_chat
+from app.core.config import get_settings
 
 async def ask_support(payload: AskRequest) -> AskResponse:
     messages = build_messages(payload.message)
-    raw = await complete_chat(messages)
+    raw, usage = await complete_chat(messages)
+    settings = get_settings()
 
     try:
         data = json.loads(raw)
@@ -16,11 +18,13 @@ async def ask_support(payload: AskRequest) -> AskResponse:
     except (json.JSONDecodeError, ValueError) as exc:
         raise HTTPException(
             status_code = status.HTTP_502_BAD_GATEWAY,
-            detail = "Model return invalid structured output"
+            detail = "Model returned invalid structured output"
         ) from exc
     
     return AskResponse(
         intent = intent,
         answer = answer or "I could not produce an answer.",
         needs_order_id = needs_order_id,
+        model = settings.openai_model,
+        usage = usage,
     )
