@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-
+from app.llm.prompts import build_messages
 
 def test_support_ask_stub(client: TestClient) -> None:
     response = client.post(
@@ -11,3 +11,9 @@ def test_support_ask_stub(client: TestClient) -> None:
     assert body["intent"] == "faq"
     assert body["needs_order_id"] is False
     assert "refund" in body["answer"].lower()
+
+def test_build_messages_has_system_and_user() -> None:
+    messages = build_messages("Where is my order?")
+    assert messages[0]["role"] == "system"
+    assert "cannot see the database" in messages[0]["content"]
+    assert messages[1] == {"role": "user", "content": "Where is my order?"}
