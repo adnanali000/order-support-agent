@@ -16,7 +16,7 @@ async def ask_support(payload: AskRequest) -> AskResponse:
     except (json.JSONDecodeError, ValueError) as exc:
         raise HTTPException(
             status_code = status.HTTP_502_BAD_GATEWAY,
-            detail = "Model return invalid structure output"
+            detail = "Model return invalid structured output"
         ) from exc
     
     return AskResponse(
